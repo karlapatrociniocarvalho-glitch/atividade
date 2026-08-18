@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A História da Informática: Homens e Mulheres que Mudaram o Mundo</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: linear-gradient(135deg, #1e1b4b, #0f172a);
+      border-bottom: 1px solid #334155;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .filter-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid #334155;
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background-color: var(--accent);
+      color: #000;
+      font-weight: bold;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-bottom: 1px solid #334155;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-era {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .btn-more {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: bold;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .btn-more:hover {
+      text-decoration: underline;
+    }
+
+    /* Modal Styling */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border-radius: 12px;
+      max-width: 600px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      border: 1px solid var(--accent);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-body {
+      margin-top: 1rem;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>História e Evolução da Informática</h1>
+    <p>Pionistas, mentes brilhantes e os marcos que construíram a Era Digital</p>
+  </header>
+
+  <div class="container">
+    <div class="filter-container">
+      <button class="filter-btn active" onclick="filterData('all')">Todos</button>
+      <button class="filter-btn" onclick="filterData('mulheres')">Mulheres na TI</button>
+      <button class="filter-btn" onclick="filterData('homens')">Homens na TI</button>
+      <button class="filter-btn" onclick="filterData('marcos')">Marcos Históricos</button>
+    </div>
+
+    <div class="grid" id="history-grid">
+      <!-- O conteúdo será carregado dinamicamente via JS -->
+    </div>
+  </div>
+
+  <!-- Modal para Detalhes -->
+  <div class="modal" id="info-modal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <h2 class="modal-title" id="modal-title">Título</h2>
+      <div class="modal-body" id="modal-body">Conteúdo...</div>
+    </div>
+  </div>
+
+  <script>
+    const historyData = [
+      {
+        id: 1,
+        title: "Charles Babbage",
+        category: "homens",
+        era: "Século XIX",
+        image: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTH8qprnQ5pZNTHngTjsdNVV5QWSe7CRmm6Con8ZRWqutW9h79Aq06rvpx6rND0tvFjLijDxekZYP9btRs",
+        shortDesc: "Considerado o 'Pai do Computador' por projetar a Máquina Analítica.",
+        fullDesc: "Charles Babbage foi um matemático e inventor britânico. No século XIX, ele desenhou o projeto mecânico da Máquina Analítica, que possuía memória, unidade de controle e capacidade de entrada/saída de dados — o conceito fundamental do computador moderno."
+      },
+      {
+        id: 2,
+        title: "Ada Lovelace",
+        category: "mulheres",
+        era: "Século XIX",
+        image: "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTGQof59g5YyBmOV6igXpS02GEjVTlQ1bP38hYpcDeL4DN7I6pajugOf63tMEU6ErWaPSImG7VpOHTTECE",
+        shortDesc: "Primeira programadora da história, criou o 1º algoritmo para computador.",
+        fullDesc: "Ada Lovelace foi uma matemática britânica. Ao traduzir notas sobre a máquina de Babbage, ela escreveu um algoritmo para calcular os números de Bernoulli. Ela previu que os computadores poderiam processar mais do que apenas cálculos numéricos, incluindo música e imagens."
+      },
+      {
+        id: 3,
+        title: "Alan Turing",
+        category: "homens",
+        era: "Anos 1930 - 1940",
+        image: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRcTGoLDq5PmlqR59AGtcKgubJgRgmRUl7TiXYrkxjhFJDbHJsOKMLym8293yXH0Q5DrqDvLNZp8N7hsvk",
+        shortDesc: "Pai da Ciência da Computação e Inteligência Artificial.",
+        fullDesc: "Alan Turing formalizou os conceitos de algoritmo e computação com a 'Máquina de Turing'. Durante a Segunda Guerra Mundial, liderou a equipe que quebrou os códigos nazistas da máquina Enigma, salvando milhões de vidas e fundamentando a ciência da computação moderna."
+      },
+      {
+        id: 4,
+        title: "O ENIAC",
+        category: "marcos",
+        era: "1946",
+        image: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQJA1L4PlksUoxu4qdIiLg2BI5sesQbGOPN-amuC5uHMy6tgaPRwRWj9hlUr5XHBh-3vHOfg6Qk9m5P-hk",
+        shortDesc: "Primeiro computador digital eletrônico de grande escala.",
+        fullDesc: "O ENIAC (Electronic Numerical Integrator and Computer) pesava 30 toneladas e usava cerca de 18.000 válvulas. Foi um marco crucial que deu início à era da computação totalmente eletrônica."
+      },
+      {
+        id: 5,
+        title: "Grace Hopper",
+        category: "mulheres",
+        era: "Anos 1950",
+        image: "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQpPp1GcvxZ5YGjdkvQwRXtS0U1F888xCTf9HPkXFZ2K0I7s45NKeI90ZkWkHc5fRSU-4NWy6HgRKnUQ5M",
+        shortDesc: "Criou o primeiro compilador e popularizou a linguagem COBOL.",
+        fullDesc: "Grace Hopper foi uma oficial da Marinha dos EUA e cientista da computação. Ela desenvolveu o primeiro compilador de linguagens de programação, aproximando a instrução de código da linguagem humana. Também é famosa por popularizar o termo 'bug' na informática."
+      },
+      {
+        id: 6,
+        title: "Steve Jobs & Bill Gates",
+        category: "homens",
+        era: "Anos 1970 - 1980",
+        image: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTy_XBau3j1SCbGXBtr8lcywge2G0YUx3ISShtJ_CBp5LaeLGOglKN6JPdZaqIDn8ccNTk0WNevDdUgP58",
+        shortDesc: "Revolucionaram a computação pessoal e os sistemas operacionais.",
+        fullDesc: "Steve Jobs (fundador da Apple) e Bill Gates (fundador da Microsoft) lideraram a revolução que levou os computadores das grandes corporações para dentro dos lares de pessoas comuns em todo o mundo, popularizando interfaces gráficas e softwares de uso geral."
+      }
+    ];
+
+    function renderGrid(items) {
+      const grid = document.getElementById('history-grid');
+      grid.innerHTML = items.map(item => `
+        <div class="card">
+          <img src="${item.image}" alt="${item.title}">
+          <div class="card-content">
+            <span class="card-era">${item.era}</span>
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-desc">${item.shortDesc}</p>
+            <button class="btn-more" onclick="openModal(${item.id})">Saiba mais &rarr;</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterData(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      if (category === 'all') {
+        renderGrid(historyData);
+      } else {
+        const filtered = historyData.filter(item => item.category === category);
+        renderGrid(filtered);
+      }
+    }
+
+    function openModal(id) {
+      const item = historyData.find(i => i.id === id);
+      if (item) {
+        document.getElementById('modal-title').innerText = item.title;
+        document.getElementById('modal-body').innerText = item.fullDesc;
+        document.getElementById('info-modal').style.display = 'flex';
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('info-modal').style.display = 'none';
+    }
+
+    // Fechar modal clicando fora da caixa
+    window.onclick = function(event) {
+      const modal = document.getElementById('info-modal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+
+    // Renderização inicial
+    renderGrid(historyData);
+  </script>
+</body>
+</html>
